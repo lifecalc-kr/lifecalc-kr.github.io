@@ -554,14 +554,14 @@ window.__SELLERKING_PARSER__ = {
     ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:700px;max-height:700px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
     host.shadowRoot.appendChild(ov);
     var sr = host.shadowRoot;
-    if (window.__SK_TAB__ && window.__SK_TAB__ !== 'margin') {
-      var b = sr.querySelector('[data-tab="' + window.__SK_TAB__ + '"]');
-      if (b) b.click();
-    }
     
     var c = sr.getElementById('inCost'); if (c) { c.value = 90000; c.dispatchEvent(new Event('input', {bubbles:true})); }
     var s2 = sr.getElementById('inShip'); if (s2) { s2.value = 3000; s2.dispatchEvent(new Event('input', {bubbles:true})); }
     
+    if (window.__SK_TAB__ && window.__SK_TAB__ !== 'margin') {
+      var b = sr.querySelector('[data-tab="' + window.__SK_TAB__ + '"]');
+      if (b) b.click();
+    }
     window.__SK_READY__ = true;
   }
   place();
