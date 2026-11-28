@@ -8,7 +8,7 @@ html,body{width:1280px;height:800px;overflow:hidden}
 body{background:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#101828;-webkit-font-smoothing:antialiased}
 #stage{position:relative;width:1280px;height:800px;overflow:hidden;
   background:radial-gradient(1200px 600px at 12% -10%, #e7eefb 0%, #eef3f8 46%, #f6f8fa 100%)}
-#brand{position:absolute;left:40px;top:56px;width:420px;height:688px;border-radius:20px;padding:34px 32px;
+#brand{position:absolute;left:40px;top:56px;width:420px;height:700px;border-radius:20px;padding:34px 32px;
   background:linear-gradient(158deg,#0b2e6b 0%,#14508f 46%,#0f766e 100%);color:#fff;
   box-shadow:0 22px 50px rgba(11,46,107,.28);display:flex;flex-direction:column}
 .logoRow{display:flex;align-items:center;gap:10px}
@@ -22,8 +22,13 @@ ul.pts{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12
 ul.pts li{display:flex;gap:9px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.93);word-break:keep-all}
 ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;
   font-style:normal;font-size:10.5px;font-weight:800;color:#fff;margin-top:1px}
+.auto{margin-top:24px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);
+  border-radius:14px;padding:14px 15px}
+.auto b{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.01em;margin-bottom:9px}
+.auto .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:rgba(255,255,255,.9);padding:3px 0}
+.auto .r span{font-weight:800;color:#fff}
 .note{margin-top:auto;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-#page{position:absolute;left:492px;top:56px;width:344px;height:688px;background:#fff;border-radius:16px;
+#page{position:absolute;left:492px;top:56px;width:344px;height:700px;background:#fff;border-radius:16px;
   box-shadow:0 16px 40px rgba(16,24,40,.13);border:1px solid #e6ecf3;padding:16px 16px 0;overflow:hidden}
 .navbar{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#98a2b3;margin-bottom:12px}
 .navbar .dotty{width:5px;height:5px;border-radius:50%;background:#d0d5dd}
@@ -50,6 +55,7 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
 .optRow .pr{font-weight:700;color:#101828}
 .badge{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3}
 .badge.sold{background:#fee2e2;color:#991b1b}
+.secTtl{font-size:11.5px;font-weight:800;color:#667085;margin-bottom:4px}
 .revCard{border-bottom:1px solid #f1f3f6;padding:8px 0;font-size:11px;color:#475467;line-height:1.55}
 .revCard .top{display:flex;gap:6px;align-items:center;color:#98a2b3;font-size:10px;margin-bottom:2px}
 #panelSlot{position:absolute;left:864px;top:56px;width:380px}
@@ -67,6 +73,10 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
     <ul class="pts">
       <li><i>✓</i><span>판매가·배송비를 페이지에서 자동으로</span></li><li><i>✓</i><span>수수료·매입가·배송원가를 한 번에 차감</span></li><li><i>✓</i><span>손익분기 판매가까지 즉시 표시</span></li>
     </ul>
+    <div class="auto">
+      <b>페이지에서 자동으로 읽는 값</b>
+      <div class="r"><i style="font-style:normal">판매가</i><span>138,000원</span></div><div class="r"><i style="font-style:normal">배송비</i><span>무료</span></div><div class="r"><i style="font-style:normal">정상가·할인율</i><span>46.9%</span></div><div class="r"><i style="font-style:normal">매입가</i><span>직접 입력</span></div>
+    </div>
     <div class="note">서버 없음 · 외부 전송 없음<br>값은 이 브라우저 안에서만 처리됩니다.</div>
   </div>
   <div id="page">
@@ -76,7 +86,7 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
 <div class="rate"><span class="stars">★★★★★</span><span><b style="color:#101828">4.7</b> · 리뷰 31,208</span></div>
 <div class="price"><b>138,000원</b><s>260,000원</s><em>46.9%</em></div>
 <div class="line"><span class="chip">무료배송</span><span>내일 도착 보장</span></div>
-<div class="sep"></div><div class="optRow"><span class="nm">색상 · 화이트</span><span class="pr">선택됨</span></div><div class="optRow"><span class="nm">구성 · 기본 구성</span><span class="pr">+0원</span></div><div class="btnRow"><div class="ghost">장바구니</div><div class="solid">바로 구매</div></div></div>
+<div class="sep"></div><div class="optRow"><span class="nm">색상 · 화이트</span><span class="pr">선택됨</span></div><div class="optRow"><span class="nm">구성 · 기본 구성</span><span class="pr">+0원</span></div><div class="btnRow"><div class="ghost">장바구니</div><div class="solid">바로 구매</div></div><div class="sep"></div><div class="secTtl">상품평 31,208</div><div class="revCard"><div class="top"><span class="stars">★★★★★</span><span>2026.11.25</span></div>무게가 가볍고 먼지통 비우는 것도 간단합니다.</div><div class="revCard"><div class="top"><span class="stars">★★★★★</span><span>2026.11.21</span></div>흡입력 차이를 크게 못 느꼈어요. 오히려 무게는 이쪽이 가볍습니다.</div></div>
   <div id="panelSlot"></div>
 </div>
 <script id="sample" type="application/json">{"version": "0.1.0", "site": "coupang", "isProductPage": true, "product": {"siteLabel": "쿠팡", "productId": "7706232248", "name": "무선 스틱 청소기 V25000 (다양한 구성품)", "price": 138000, "listPrice": 260000, "discountRate": 46.9, "shippingNote": "무료배송", "reviewCount": 31208, "rating": 4.7, "monthlyPurchase": "6,000명 이상 구매", "seller": "○○전자", "stock": null}, "options": [], "reviews": [{"rating": 5, "date": "2026.11.25", "option": "무선 스틱 청소기 V25000, 화이트", "title": "가격을 떠나서 무선 청소기 이정도면 된다고 생각해요", "body": "몇 년 전부터 쓰던 유선 청소기가 무거워서 청소를 자주 미루게 됐어요. 이번에 무선으로 바꾸면서 가장 먼저 본 건 무게였고, 1.5kg대라는 점이 결정적이었습니다.", "helpful": 5}, {"rating": 5, "date": "2026.11.24", "option": "무선 스틱 청소기 V25000, 화이트", "title": "", "body": "그동안 바닥 청소는 테이프 클리너로만 했어요. 눈에 보이는 먼지는 테이프로 붙이고, 나머지는 주 1회 청소기로 돌렸습니다.", "helpful": 5}, {"rating": 5, "date": "2026.11.21", "option": "무선 스틱 청소기 V25000, 화이트", "title": "비싼 청소기 쓰다가 이걸로 갈아탔어요", "body": "비싼 게 무조건 좋은 건 아니네요. 흡입력 차이를 크게 못 느꼈고, 오히려 무게는 이쪽이 가볍습니다.", "helpful": 6}, {"rating": 4, "date": "2026.10.27", "option": "무선 스틱 청소기 V25000, 화이트", "title": "", "body": "부모님이 쓰시던 청소기가 무거워서 대신 구매해 드렸습니다. 헤드 라이트가 있어서 구석 먼지가 잘 보여요.", "helpful": 16}], "summary": {"count": 10, "rated": 10, "average": 4.9, "dist": {"5": 9, "4": 1, "3": 0, "2": 0, "1": 0}, "topKeywords": [{"word": "청소할", "n": 24}, {"word": "사용할", "n": 19}, {"word": "청소", "n": 18}, {"word": "마음", "n": 16}, {"word": "먼지", "n": 16}, {"word": "공간", "n": 13}, {"word": "가볍고", "n": 12}, {"word": "헤드", "n": 11}]}, "warnings": []}</script>
@@ -541,7 +551,7 @@ window.__SELLERKING_PARSER__ = {
     if (!host || !host.shadowRoot) { setTimeout(place, 30); return; }
     document.getElementById('panelSlot').appendChild(host);
     var ov = document.createElement('style');
-    ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:660px;max-height:660px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
+    ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:700px;max-height:700px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
     host.shadowRoot.appendChild(ov);
     var sr = host.shadowRoot;
     if (window.__SK_TAB__ && window.__SK_TAB__ !== 'margin') {

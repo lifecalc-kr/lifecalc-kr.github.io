@@ -8,7 +8,7 @@ html,body{width:1280px;height:800px;overflow:hidden}
 body{background:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#101828;-webkit-font-smoothing:antialiased}
 #stage{position:relative;width:1280px;height:800px;overflow:hidden;
   background:radial-gradient(1200px 600px at 12% -10%, #e7eefb 0%, #eef3f8 46%, #f6f8fa 100%)}
-#brand{position:absolute;left:40px;top:56px;width:420px;height:688px;border-radius:20px;padding:34px 32px;
+#brand{position:absolute;left:40px;top:56px;width:420px;height:700px;border-radius:20px;padding:34px 32px;
   background:linear-gradient(158deg,#0b2e6b 0%,#14508f 46%,#0f766e 100%);color:#fff;
   box-shadow:0 22px 50px rgba(11,46,107,.28);display:flex;flex-direction:column}
 .logoRow{display:flex;align-items:center;gap:10px}
@@ -22,8 +22,13 @@ ul.pts{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12
 ul.pts li{display:flex;gap:9px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.93);word-break:keep-all}
 ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;
   font-style:normal;font-size:10.5px;font-weight:800;color:#fff;margin-top:1px}
+.auto{margin-top:24px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);
+  border-radius:14px;padding:14px 15px}
+.auto b{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.01em;margin-bottom:9px}
+.auto .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:rgba(255,255,255,.9);padding:3px 0}
+.auto .r span{font-weight:800;color:#fff}
 .note{margin-top:auto;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-#page{position:absolute;left:492px;top:56px;width:344px;height:688px;background:#fff;border-radius:16px;
+#page{position:absolute;left:492px;top:56px;width:344px;height:700px;background:#fff;border-radius:16px;
   box-shadow:0 16px 40px rgba(16,24,40,.13);border:1px solid #e6ecf3;padding:16px 16px 0;overflow:hidden}
 .navbar{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#98a2b3;margin-bottom:12px}
 .navbar .dotty{width:5px;height:5px;border-radius:50%;background:#d0d5dd}
@@ -50,6 +55,7 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
 .optRow .pr{font-weight:700;color:#101828}
 .badge{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3}
 .badge.sold{background:#fee2e2;color:#991b1b}
+.secTtl{font-size:11.5px;font-weight:800;color:#667085;margin-bottom:4px}
 .revCard{border-bottom:1px solid #f1f3f6;padding:8px 0;font-size:11px;color:#475467;line-height:1.55}
 .revCard .top{display:flex;gap:6px;align-items:center;color:#98a2b3;font-size:10px;margin-bottom:2px}
 #panelSlot{position:absolute;left:864px;top:56px;width:380px}
@@ -67,6 +73,10 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
     <ul class="pts">
       <li><i>✓</i><span>옵션 그룹과 품절 상태를 한눈에</span></li><li><i>✓</i><span>추가옵션 가격까지 같이 정리</span></li><li><i>✓</i><span>엑셀에서 바로 열리는 CSV 저장</span></li>
     </ul>
+    <div class="auto">
+      <b>페이지에서 자동으로 읽는 값</b>
+      <div class="r"><i style="font-style:normal">옵션</i><span>6개</span></div><div class="r"><i style="font-style:normal">품절</i><span>1개</span></div><div class="r"><i style="font-style:normal">추가옵션</i><span>2개</span></div><div class="r"><i style="font-style:normal">내보내기</i><span>CSV</span></div>
+    </div>
     <div class="note">서버 없음 · 외부 전송 없음<br>값은 이 브라우저 안에서만 처리됩니다.</div>
   </div>
   <div id="page">
@@ -76,7 +86,7 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
 <div class="rate"><span class="stars">★★★★★</span><span><b style="color:#101828">4.84</b> · 리뷰 5,427</span></div>
 <div class="price"><b>246,000원</b><s>399,000원</s><em>38.3%</em></div>
 <div class="line"><span class="chip">무료배송</span><span>내일 도착 보장</span></div>
-<div class="sep"></div><div class="optRow"><span class="nm">[내일도착]</span><span class="badge">선택</span></div><div class="optRow"><span class="nm">[단독 구성]</span><span class="badge sold">품절</span></div><div class="optRow"><span class="nm">슬릭 기본 구성</span><span class="pr">246,000원</span></div><div class="optRow"><span class="nm">더스트백 6개입</span><span class="pr">+29,900원</span></div><div class="optRow"><span class="nm">UV-C 침구브러시</span><span class="pr">+34,900원</span></div></div>
+<div class="sep"></div><div class="optRow"><span class="nm">[내일도착]</span><span class="badge">선택</span></div><div class="optRow"><span class="nm">[단독 구성]</span><span class="badge sold">품절</span></div><div class="optRow"><span class="nm">슬릭 기본 구성</span><span class="pr">246,000원</span></div><div class="optRow"><span class="nm">더스트백 6개입</span><span class="pr">+29,900원</span></div><div class="optRow"><span class="nm">UV-C 침구브러시</span><span class="pr">+34,900원</span></div><div class="sep"></div><div class="secTtl">상품평 5,427</div><div class="revCard"><div class="top"><span class="stars">★★★★★</span><span>소음 보통이에요</span></div>한 달 동안 매일 사용해 본 솔직한 후기입니다.</div></div>
   <div id="panelSlot"></div>
 </div>
 <script id="sample" type="application/json">{"version": "0.1.0", "site": "smartstore", "isProductPage": true, "product": {"siteLabel": "스마트스토어", "productId": "12178775839", "name": "슬릭 무선 청소기 + 자동먼지비움", "price": 246000, "listPrice": 399000, "discountRate": 38.3, "shippingNote": "무료배송 (제주 +3,000원, 도서 +6,000원)", "stock": 431, "reviewCount": 5427, "rating": 4.84, "monthlyPurchase": "", "seller": "○○스토어"}, "options": [{"group": "옵션 그룹", "name": "[내일도착]", "price": null, "selected": false, "soldout": false, "delivery": ""}, {"group": "옵션 그룹", "name": "[단독 구성]", "price": null, "selected": false, "soldout": true, "delivery": ""}, {"group": "옵션 그룹", "name": "[추가옵션]", "price": null, "selected": false, "soldout": false, "delivery": ""}, {"group": "옵션", "name": "슬릭 기본 구성", "price": null, "selected": true, "soldout": false, "delivery": ""}, {"group": "추가 옵션", "name": "더스트백 6개입", "price": 29900, "selected": false, "soldout": false, "delivery": ""}, {"group": "추가 옵션", "name": "UV-C 침구브러시", "price": 34900, "selected": false, "soldout": false, "delivery": ""}], "reviews": [{"rating": 5, "date": "", "option": "", "attrs": "소음 보통이에요", "title": "", "body": "한 달 동안 매일 사용해 본 솔직한 후기입니다. 헤드 부분만 개선된다면 정말 최고의 청소기가 될 것 같아요.", "helpful": 0}, {"rating": 4, "date": "", "option": "", "attrs": "소음 커요", "title": "", "body": "무게가 가볍고 먼지통 비우는 게 간단합니다. 다만 소음은 조금 있는 편이에요.", "helpful": 0}], "summary": {"count": 12, "rated": 12, "average": 5, "dist": {"5": 12, "4": 0, "3": 0, "2": 0, "1": 0}, "topKeywords": [{"word": "청소기", "n": 18}, {"word": "가볍고", "n": 11}, {"word": "먼지", "n": 9}, {"word": "헤드", "n": 9}, {"word": "자동", "n": 9}, {"word": "배터리", "n": 7}]}, "warnings": []}</script>
@@ -541,7 +551,7 @@ window.__SELLERKING_PARSER__ = {
     if (!host || !host.shadowRoot) { setTimeout(place, 30); return; }
     document.getElementById('panelSlot').appendChild(host);
     var ov = document.createElement('style');
-    ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:660px;max-height:660px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
+    ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:700px;max-height:700px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
     host.shadowRoot.appendChild(ov);
     var sr = host.shadowRoot;
     if (window.__SK_TAB__ && window.__SK_TAB__ !== 'margin') {
