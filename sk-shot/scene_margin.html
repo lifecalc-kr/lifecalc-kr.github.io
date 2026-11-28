@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>판매왕 — 스토어 이미지 렌더 (margin)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{background:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#101828;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1280px;height:800px;overflow:hidden;
+  background:radial-gradient(1200px 600px at 12% -10%, #e7eefb 0%, #eef3f8 46%, #f6f8fa 100%)}
+#brand{position:absolute;left:40px;top:56px;width:420px;height:688px;border-radius:20px;padding:34px 32px;
+  background:linear-gradient(158deg,#0b2e6b 0%,#14508f 46%,#0f766e 100%);color:#fff;
+  box-shadow:0 22px 50px rgba(11,46,107,.28);display:flex;flex-direction:column}
+.logoRow{display:flex;align-items:center;gap:10px}
+.crown{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;border:1px solid rgba(255,255,255,.28)}
+.logoRow b{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.logoRow span{font-size:12px;color:rgba(255,255,255,.78);display:block;margin-top:2px;letter-spacing:-.01em}
+.pill{display:inline-block;margin-top:26px;font-size:11.5px;font-weight:700;color:#cfe8ff;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;align-self:flex-start}
+h1.headline{margin-top:16px;font-size:29px;line-height:1.36;font-weight:850;letter-spacing:-.035em;white-space:pre-line;word-break:keep-all}
+ul.pts{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px}
+ul.pts li{display:flex;gap:9px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.93);word-break:keep-all}
+ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;
+  font-style:normal;font-size:10.5px;font-weight:800;color:#fff;margin-top:1px}
+.note{margin-top:auto;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+#page{position:absolute;left:492px;top:56px;width:344px;height:688px;background:#fff;border-radius:16px;
+  box-shadow:0 16px 40px rgba(16,24,40,.13);border:1px solid #e6ecf3;padding:16px 16px 0;overflow:hidden}
+.navbar{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#98a2b3;margin-bottom:12px}
+.navbar .dotty{width:5px;height:5px;border-radius:50%;background:#d0d5dd}
+.thumb{width:100%;height:150px;border-radius:12px;background:linear-gradient(150deg,#eef2f7,#dfe7f0);
+  display:grid;place-items:center;border:1px solid #e9eef5;margin-bottom:12px}
+.thumb svg{opacity:.55}
+.ttl{font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+.rate{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;color:#667085}
+.stars{color:#f59e0b;font-size:11.5px;letter-spacing:-1px}
+.price{margin-top:9px;display:flex;align-items:baseline;gap:6px}
+.price b{font-size:21px;font-weight:850;letter-spacing:-.04em}
+.price s{font-size:11px;color:#98a2b3}
+.price em{font-size:12px;font-style:normal;font-weight:800;color:#e11d48}
+.line{margin-top:7px;font-size:11px;color:#475467;display:flex;gap:6px;align-items:center}
+.chip{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#eef4ff;color:#3538cd}
+.btnRow{display:flex;gap:8px;margin-top:12px}
+.btnRow div{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-size:12px;font-weight:700}
+.btnRow .ghost{border:1px solid #d0d5dd;color:#344054}
+.btnRow .solid{background:#1d4ed8;color:#fff}
+.sep{height:1px;background:#eef1f5;margin:14px 0}
+.optRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #eef1f5;
+  border-radius:9px;margin-bottom:6px;font-size:11.5px;color:#344054}
+.optRow .nm{display:flex;align-items:center;gap:6px}
+.optRow .pr{font-weight:700;color:#101828}
+.badge{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3}
+.badge.sold{background:#fee2e2;color:#991b1b}
+.revCard{border-bottom:1px solid #f1f3f6;padding:8px 0;font-size:11px;color:#475467;line-height:1.55}
+.revCard .top{display:flex;gap:6px;align-items:center;color:#98a2b3;font-size:10px;margin-bottom:2px}
+#panelSlot{position:absolute;left:864px;top:56px;width:380px}
+</style>
+</head><body>
+<div id="stage">
+  <div id="brand">
+    <div class="logoRow">
+      <span class="crown"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5l4.2 3.2L12 5.2l4.8 6.5L21 8.5 19.2 18H4.8L3 8.5z" fill="#ffffff"/></svg></span>
+      <span><b>판매왕</b><span>쿠팡·스마트스토어 셀러 도구</span></span>
+    </div>
+    <span class="pill">Chrome 확장 프로그램</span>
+    <h1 class="headline">상품 페이지에서 바로
+마진이 남는지 계산합니다</h1>
+    <ul class="pts">
+      <li><i>✓</i><span>판매가·배송비를 페이지에서 자동으로</span></li><li><i>✓</i><span>수수료·매입가·배송원가를 한 번에 차감</span></li><li><i>✓</i><span>손익분기 판매가까지 즉시 표시</span></li>
+    </ul>
+    <div class="note">서버 없음 · 외부 전송 없음<br>값은 이 브라우저 안에서만 처리됩니다.</div>
+  </div>
+  <div id="page">
+<div class="navbar"><span class="dotty"></span><span>홈</span><span>›</span><span>가전</span><span>›</span><span>청소기</span></div>
+<div class="thumb"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8h12l-1 12H7L6 8z" stroke="#9aa8b8" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 9V6.8a2.8 2.8 0 015.6 0V9" stroke="#9aa8b8" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+<div class="ttl">무선 스틱 청소기 V25000 (다양한 구성품)</div>
+<div class="rate"><span class="stars">★★★★★</span><span><b style="color:#101828">4.7</b> · 리뷰 31,208</span></div>
+<div class="price"><b>138,000원</b><s>260,000원</s><em>46.9%</em></div>
+<div class="line"><span class="chip">무료배송</span><span>내일 도착 보장</span></div>
+<div class="sep"></div><div class="optRow"><span class="nm">색상 · 화이트</span><span class="pr">선택됨</span></div><div class="optRow"><span class="nm">구성 · 기본 구성</span><span class="pr">+0원</span></div><div class="btnRow"><div class="ghost">장바구니</div><div class="solid">바로 구매</div></div></div>
+  <div id="panelSlot"></div>
+</div>
+<script id="sample" type="application/json">{"version": "0.1.0", "site": "coupang", "isProductPage": true, "product": {"siteLabel": "쿠팡", "productId": "7706232248", "name": "무선 스틱 청소기 V25000 (다양한 구성품)", "price": 138000, "listPrice": 260000, "discountRate": 46.9, "shippingNote": "무료배송", "reviewCount": 31208, "rating": 4.7, "monthlyPurchase": "6,000명 이상 구매", "seller": "○○전자", "stock": null}, "options": [], "reviews": [{"rating": 5, "date": "2026.11.25", "option": "무선 스틱 청소기 V25000, 화이트", "title": "가격을 떠나서 무선 청소기 이정도면 된다고 생각해요", "body": "몇 년 전부터 쓰던 유선 청소기가 무거워서 청소를 자주 미루게 됐어요. 이번에 무선으로 바꾸면서 가장 먼저 본 건 무게였고, 1.5kg대라는 점이 결정적이었습니다.", "helpful": 5}, {"rating": 5, "date": "2026.11.24", "option": "무선 스틱 청소기 V25000, 화이트", "title": "", "body": "그동안 바닥 청소는 테이프 클리너로만 했어요. 눈에 보이는 먼지는 테이프로 붙이고, 나머지는 주 1회 청소기로 돌렸습니다.", "helpful": 5}, {"rating": 5, "date": "2026.11.21", "option": "무선 스틱 청소기 V25000, 화이트", "title": "비싼 청소기 쓰다가 이걸로 갈아탔어요", "body": "비싼 게 무조건 좋은 건 아니네요. 흡입력 차이를 크게 못 느꼈고, 오히려 무게는 이쪽이 가볍습니다.", "helpful": 6}, {"rating": 4, "date": "2026.10.27", "option": "무선 스틱 청소기 V25000, 화이트", "title": "", "body": "부모님이 쓰시던 청소기가 무거워서 대신 구매해 드렸습니다. 헤드 라이트가 있어서 구석 먼지가 잘 보여요.", "helpful": 16}], "summary": {"count": 10, "rated": 10, "average": 4.9, "dist": {"5": 9, "4": 1, "3": 0, "2": 0, "1": 0}, "topKeywords": [{"word": "청소할", "n": 24}, {"word": "사용할", "n": 19}, {"word": "청소", "n": 18}, {"word": "마음", "n": 16}, {"word": "먼지", "n": 16}, {"word": "공간", "n": 13}, {"word": "가볍고", "n": 12}, {"word": "헤드", "n": 11}]}, "warnings": []}</script>
+<script>
+/* ---- 실제 확장 코드 그대로 ---- */
+/*!
+ * 판매왕 — 플로팅 패널 (content script)
+ * ① 마진·수수료 계산기 ② 옵션·품절·가격 표 + CSV ③ 리뷰 요약 + CSV
+ * 페이지 DOM은 읽기만 한다(주문·장바구니·계정 조작 없음). 외부 전송 없음.
+ */
+(function () {
+  'use strict';
+  if (window.__SK_PANEL_OPEN__) { try { window.__SK_PANEL_TOGGLE__(); } catch (e) {} return; }
+
+  var P = window.__SELLERKING_PARSER__;
+  if (!P) return;
+
+  var DEFAULT_SETTINGS = { cost: 0, feeRate: 10.8, myShipping: 3000, extra: 0, vatIncluded: true };
+  var FEE_PRESET = { coupang: 10.8, smartstore: 5.63 };
+  var state = { data: null, tab: 'margin', settings: Object.assign({}, DEFAULT_SETTINGS), hasSaved: false };
+
+  /* ---------- 저장소 (chrome.storage 없으면 localStorage) ---------- */
+  function loadSettings(cb) {
+    try {
+      if (window.chrome && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get(['sk_settings'], function (r) {
+          if (r && r.sk_settings) { state.settings = Object.assign({}, DEFAULT_SETTINGS, r.sk_settings); state.hasSaved = true; }
+          cb();
+        });
+        return;
+      }
+    } catch (e) {}
+    try {
+      var raw = localStorage.getItem('sk_settings');
+      if (raw) { state.settings = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)); state.hasSaved = true; }
+    } catch (e) {}
+    cb();
+  }
+  function saveSettings() {
+    try {
+      if (window.chrome && chrome.storage && chrome.storage.local) {
+        var o = {}; o['sk_settings'] = state.settings;
+        chrome.storage.local.set(o);
+        return;
+      }
+    } catch (e) {}
+    try { localStorage.setItem('sk_settings', JSON.stringify(state.settings)); } catch (e) {}
+  }
+
+  /* ---------- 숫자/CSV 유틸 ---------- */
+  function won(n) {
+    if (n == null || isNaN(n)) return '-';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+  function pct(n) { return (n == null || isNaN(n)) ? '-' : (Math.round(n * 10) / 10) + '%'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function toCsv(header, rows) {
+    var lines = [header.map(csvCell).join(',')];
+    rows.forEach(function (r) { lines.push(r.map(csvCell).join(',')); });
+    return '\uFEFF' + lines.join('\r\n');
+  }
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  /* ---------- 스타일 ---------- */
+  var CSS = [
+    ':host{all:initial}',
+    '*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}',
+    '.wrap{position:fixed;top:76px;right:16px;width:380px;max-height:calc(100vh - 96px);background:#fff;color:#111;border:1px solid #dfe3e8;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.45;z-index:2147483000}',
+    '.hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;user-select:none}',
+    '.hd .logo{font-weight:800;letter-spacing:-.3px;font-size:14px}',
+    '.hd .site{font-size:11px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:999px}',
+    '.hd .grow{flex:1}',
+    '.hd button{background:transparent;border:0;color:#fff;font-size:15px;cursor:pointer;width:22px;height:22px;border-radius:6px}',
+    '.hd button:hover{background:rgba(255,255,255,.2)}',
+    '.tabs{display:flex;border-bottom:1px solid #eef1f5;background:#fafbfc}',
+    '.tabs button{flex:1;padding:9px 4px;border:0;background:transparent;font-size:12.5px;font-weight:600;color:#667085;cursor:pointer;border-bottom:2px solid transparent}',
+    '.tabs button.on{color:#1d4ed8;border-bottom-color:#1d4ed8;background:#fff}',
+    '.body{padding:12px;overflow:auto;flex:1}',
+    '.prod{border:1px solid #eef1f5;border-radius:10px;padding:9px 10px;margin-bottom:10px;background:#fcfcfd}',
+    '.prod .nm{font-weight:700;font-size:12.5px;line-height:1.35;max-height:2.7em;overflow:hidden;margin-bottom:6px;word-break:break-all}',
+    '.kv{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#475467}',
+    '.kv b{color:#101828;font-weight:700}',
+    '.row{display:flex;gap:8px;align-items:center;margin-bottom:7px}',
+    '.row label{width:96px;flex:0 0 96px;font-size:12px;color:#475467}',
+    '.row input[type=number],.row input[type=text]{flex:1;min-width:0;border:1px solid #d0d5dd;border-radius:8px;padding:6px 8px;font-size:12.5px;text-align:right;outline:none}',
+    '.row input:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}',
+    '.row .unit{width:16px;font-size:11.5px;color:#98a2b3}',
+    '.alloc{display:flex;gap:6px;margin:0 0 10px 96px}',
+    '.alloc button{font-size:11px;padding:3px 8px;border:1px solid #d0d5dd;background:#fff;border-radius:999px;cursor:pointer;color:#475467}',
+    '.alloc button:hover{border-color:#1d4ed8;color:#1d4ed8}',
+    '.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:#475467;margin:2px 0 12px 96px}',
+    '.result{border-radius:12px;padding:12px;background:#f0f9ff;border:1px solid #bae6fd}',
+    '.result .big{font-size:22px;font-weight:800;letter-spacing:-.5px;color:#0c4a6e}',
+    '.result .sub{font-size:11.5px;color:#0369a1;margin-top:2px}',
+    '.result .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px;font-size:11.5px;color:#334155}',
+    '.result .grid b{float:right;color:#0f172a}',
+    '.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:7px 9px;font-size:11.5px;margin-bottom:9px}',
+    '.muted{color:#98a2b3;font-size:11.5px}',
+    'table{width:100%;border-collapse:collapse;font-size:11.5px}',
+    'th,td{padding:5px 4px;border-bottom:1px solid #f1f3f6;text-align:left;vertical-align:top}',
+    'th{color:#667085;font-weight:600;background:#fafbfc;position:sticky;top:0}',
+    'td.num{text-align:right;white-space:nowrap}',
+    '.pill{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3}',
+    '.pill.sold{background:#fee2e2;color:#991b1b}',
+    '.pill.sel{background:#dcfce7;color:#166534}',
+    '.btns{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}',
+    '.btns button{flex:1;min-width:96px;padding:8px 6px;border-radius:9px;border:1px solid #d0d5dd;background:#fff;font-size:12px;font-weight:600;color:#344054;cursor:pointer}',
+    '.btns button.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}',
+    '.btns button:hover{filter:brightness(.97)}',
+    '.dist{display:flex;gap:3px;align-items:flex-end;height:44px;margin:6px 0 10px}',
+    '.dist div{flex:1;background:#93c5fd;border-radius:3px 3px 0 0;position:relative}',
+    '.dist div span{position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:9px;color:#94a3b8}',
+    '.kw{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}',
+    '.kw span{background:#f1f5f9;border-radius:999px;padding:2px 8px;font-size:11px;color:#334155}',
+    '.rev{border-bottom:1px solid #f1f3f6;padding:6px 0;font-size:11.5px}',
+    '.rev .top{display:flex;gap:6px;color:#94a3b8;font-size:10.5px;margin-bottom:2px}',
+    '.rev .tx{color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}',
+    '.ft{padding:7px 12px;border-top:1px solid #eef1f5;background:#fafbfc;color:#98a2b3;font-size:10.5px;display:flex;justify-content:space-between;gap:8px}',
+    '.mini{position:fixed;top:76px;right:16px;z-index:2147483000;background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}'
+  ].join('\n');
+
+  /* ---------- DOM 구성 ---------- */
+  var host = document.createElement('div');
+  host.id = '__sellerking_host__';
+  host.style.all = 'initial';
+  var root = host.attachShadow({ mode: 'open' });
+  var style = document.createElement('style');
+  style.textContent = CSS;
+  root.appendChild(style);
+  var mount = document.createElement('div');
+  root.appendChild(mount);
+  (document.body || document.documentElement).appendChild(host);
+
+  function render() {
+    var d = state.data || { site: 'unknown', warnings: ['데이터를 읽지 못했습니다.'] };
+    var pr = d.product;
+    var html = [];
+    html.push('<div class="wrap" id="wrap">');
+    html.push('<div class="hd" id="hd"><span class="logo">판매왕</span><span class="site">' +
+      esc(d.site === 'coupang' ? '쿠팡' : d.site === 'smartstore' ? '스마트스토어' : '지원 안 함') +
+      '</span><span class="grow"></span><button id="btnRefresh" title="다시 읽기">↻</button><button id="btnMin" title="접기">–</button><button id="btnClose" title="닫기">×</button></div>');
+    html.push('<div class="tabs">' +
+      tabBtn('margin', '① 마진 계산') + tabBtn('options', '② 옵션·가격') + tabBtn('reviews', '③ 리뷰 CSV') +
+      '</div>');
+    html.push('<div class="body">');
+
+    (d.warnings || []).forEach(function (w) { html.push('<div class="warn">' + esc(w) + '</div>'); });
+
+    if (state.tab === 'margin') html.push(viewMargin(d, pr));
+    else if (state.tab === 'options') html.push(viewOptions(d));
+    else html.push(viewReviews(d));
+
+    html.push('</div>');
+    html.push('<div class="ft"><span>외부 전송 없음 · 이 브라우저에서만 처리</span><span>v' + esc(d.version || '0.1.0') + '</span></div>');
+    html.push('</div>');
+    mount.innerHTML = html.join('');
+    bind(d);
+  }
+
+  function tabBtn(k, label) {
+    return '<button data-tab="' + k + '" class="' + (state.tab === k ? 'on' : '') + '">' + label + '</button>';
+  }
+
+  function productCard(pr) {
+    if (!pr) return '<div class="prod"><div class="nm">상품 정보를 읽지 못했습니다</div><div class="muted">쿠팡·스마트스토어 상품 상세 페이지에서 열어 주세요.</div></div>';
+    var bits = [];
+    bits.push('<span>판매가 <b>' + won(pr.price) + '</b></span>');
+    if (pr.listPrice) bits.push('<span>정상가 ' + won(pr.listPrice) + (pr.discountRate ? ' (' + pr.discountRate + '%)' : '') + '</span>');
+    if (pr.shippingNote) bits.push('<span>배송 <b>' + esc(pr.shippingNote) + '</b></span>');
+    if (pr.reviewCount != null) bits.push('<span>리뷰 <b>' + pr.reviewCount.toLocaleString('ko-KR') + '</b></span>');
+    if (pr.rating != null) bits.push('<span>평점 <b>' + pr.rating + '</b></span>');
+    if (pr.stock != null) bits.push('<span>재고 <b>' + pr.stock.toLocaleString('ko-KR') + '</b></span>');
+    if (pr.monthlyPurchase) bits.push('<span>최근 <b>' + esc(pr.monthlyPurchase) + '</b></span>');
+    if (pr.seller) bits.push('<span>판매자 ' + esc(pr.seller) + '</span>');
+    return '<div class="prod"><div class="nm">' + esc(pr.name || '(상품명 없음)') + '</div><div class="kv">' + bits.join('') + '</div></div>';
+  }
+
+  function viewMargin(d, pr) {
+    var s = state.settings;
+    var price = pr && pr.price ? pr.price : 0;
+    var h = [];
+    h.push(productCard(pr));
+    h.push('<div class="row"><label>매입가(원가)</label><input id="inCost" type="number" min="0" step="100" value="' + (s.cost || 0) + '"><span class="unit">원</span></div>');
+    h.push('<div class="row"><label>수수료율</label><input id="inFee" type="number" min="0" max="40" step="0.01" value="' + (s.feeRate || 0) + '"><span class="unit">%</span></div>');
+    h.push('<div class="alloc"><button data-fee="coupang">쿠팡 10.8%</button><button data-fee="smartstore">스마트스토어 5.63%</button><button data-fee="0">직접입력</button></div>');
+    h.push('<div class="row"><label>내 배송원가</label><input id="inShip" type="number" min="0" step="100" value="' + (s.myShipping || 0) + '"><span class="unit">원</span></div>');
+    h.push('<div class="row"><label>기타비용</label><input id="inExtra" type="number" min="0" step="100" value="' + (s.extra || 0) + '"><span class="unit">원</span></div>');
+    h.push('<div class="chk"><input id="inVat" type="checkbox" ' + (s.vatIncluded ? 'checked' : '') + '><label for="inVat" style="width:auto;flex:1">판매가에 부가세 포함(10%)</label></div>');
+    h.push('<div class="result" id="calc"></div>');
+    h.push('<div class="muted" style="margin-top:8px">수수료·배송원가는 카테고리·계약에 따라 다릅니다. 숫자는 직접 고칠 수 있고, 입력값은 이 브라우저에만 저장됩니다.</div>');
+    return h.join('');
+  }
+
+  function calc(price) {
+    var s = state.settings;
+    var fee = price * (s.feeRate || 0) / 100;
+    var net = price - fee - (s.cost || 0) - (s.myShipping || 0) - (s.extra || 0);
+    var margin = price > 0 ? (net / price) * 100 : 0;
+    var bep = (1 - (s.feeRate || 0) / 100) > 0
+      ? ((s.cost || 0) + (s.myShipping || 0) + (s.extra || 0)) / (1 - (s.feeRate || 0) / 100)
+      : null;
+    var vat = s.vatIncluded ? price - price / 1.1 : 0;
+    return { fee: fee, net: net, margin: margin, bep: bep, vat: vat };
+  }
+
+  function paintCalc(price) {
+    var el = root.getElementById('calc');
+    if (!el) return;
+    if (!price) {
+      el.innerHTML = '<div class="big">-</div><div class="sub">판매가를 읽지 못했습니다</div>';
+      return;
+    }
+    var r = calc(price);
+    var cls = r.net > 0 ? '#0c4a6e' : '#b91c1c';
+    el.innerHTML =
+      '<div class="big" style="color:' + cls + '">' + won(r.net) + '</div>' +
+      '<div class="sub">순수익 · 마진율 ' + pct(r.margin) + '</div>' +
+      '<div class="grid">' +
+      '<div>판매가 <b>' + won(price) + '</b></div>' +
+      '<div>수수료 <b>-' + won(r.fee) + '</b></div>' +
+      '<div>매입가 <b>-' + won(state.settings.cost) + '</b></div>' +
+      '<div>배송원가 <b>-' + won(state.settings.myShipping) + '</b></div>' +
+      '<div>기타 <b>-' + won(state.settings.extra) + '</b></div>' +
+      '<div>부가세(참고) <b>' + won(r.vat) + '</b></div>' +
+      '<div style="grid-column:1/3">손익분기 판매가 <b>' + (r.bep ? won(r.bep) + ' 이상' : '-') + '</b></div>' +
+      '</div>';
+  }
+
+  function viewOptions(d) {
+    var opts = d.options || [];
+    var h = [];
+    h.push(productCard(d.product));
+    h.push('<div class="muted" style="margin-bottom:6px">현재 페이지에 표시된 옵션 ' + opts.length + '개. 옵션이 많으면 사이트의 “모든 옵션 보기”를 연 뒤 다시 읽어 주세요.</div>');
+    if (!opts.length) {
+      h.push('<div class="warn">옵션을 찾지 못했습니다. 옵션이 없는 단일 상품이거나, 옵션 영역이 아직 로드되지 않았습니다.</div>');
+    } else {
+      h.push('<table><thead><tr><th>구분</th><th>옵션</th><th>가격</th><th>상태</th></tr></thead><tbody>');
+      opts.forEach(function (o) {
+        var tag = o.soldout ? '<span class="pill sold">품절</span>' : (o.selected ? '<span class="pill sel">선택</span>' : '');
+        h.push('<tr><td>' + esc(o.group || '') + '</td><td>' + esc(o.name || '') + '</td><td class="num">' +
+          (o.price != null ? won(o.price) : '-') + '</td><td>' + tag + '</td></tr>');
+      });
+      h.push('</tbody></table>');
+    }
+    h.push('<div class="btns"><button id="btnOptCsv" class="primary">CSV 저장</button><button id="btnOptCopy">CSV 복사</button></div>');
+    return h.join('');
+  }
+
+  function viewReviews(d) {
+    var list = d.reviews || [];
+    var sum = d.summary || { count: 0, dist: {}, topKeywords: [] };
+    var h = [];
+    h.push(productCard(d.product));
+    h.push('<div class="kv" style="margin-bottom:8px"><span>수집 <b>' + sum.count + '건</b></span>' +
+      (sum.average != null ? '<span>수집 평균 <b>' + sum.average + '</b></span>' : '') +
+      (d.product && d.product.reviewCount != null ? '<span>전체 리뷰 ' + d.product.reviewCount.toLocaleString('ko-KR') + '건</span>' : '') + '</div>');
+    if (sum.count) {
+      var max = 1;
+      [5, 4, 3, 2, 1].forEach(function (k) { if (sum.dist[k] > max) max = sum.dist[k]; });
+      h.push('<div class="dist">');
+      [5, 4, 3, 2, 1].forEach(function (k) {
+        var v = sum.dist[k] || 0;
+        h.push('<div style="height:' + Math.max(4, (v / max) * 40) + 'px" title="' + k + '점 ' + v + '건"><span>' + k + '점 ' + v + '</span></div>');
+      });
+      h.push('</div>');
+      if (sum.topKeywords.length) {
+        h.push('<div class="kw">');
+        sum.topKeywords.forEach(function (k) { h.push('<span>' + esc(k.word) + ' ' + k.n + '</span>'); });
+        h.push('</div>');
+      }
+      h.push('<div>');
+      list.slice(0, 30).forEach(function (r) {
+        h.push('<div class="rev"><div class="top"><span>' + (r.rating ? '★' + r.rating : '★-') + '</span><span>' + esc(r.date || '') + '</span><span>' + esc((r.option || '').slice(0, 40)) + '</span></div>' +
+          '<div class="tx">' + esc((r.title ? r.title + ' — ' : '') + (r.body || '')) + '</div></div>');
+      });
+      h.push('</div>');
+      if (list.length > 30) h.push('<div class="muted">목록은 30건까지만 표시합니다. CSV에는 전체가 들어갑니다.</div>');
+    } else {
+      h.push('<div class="warn">리뷰를 찾지 못했습니다. 상품평 영역이 로드된 뒤 “다시 읽기”를 눌러 주세요.</div>');
+    }
+    h.push('<div class="btns"><button id="btnRevCsv" class="primary">CSV 저장</button><button id="btnRevCopy">CSV 복사</button></div>');
+    return h.join('');
+  }
+
+  function reviewRows(d) {
+    return (d.reviews || []).map(function (r) {
+      return [d.product ? d.product.siteLabel : '', d.product ? d.product.productId : '', r.option || '',
+        r.rating || '', r.date || '', r.helpful || 0, r.attrs || '', r.title || '', r.body || ''];
+    });
+  }
+  function reviewCsv(d) {
+    return toCsv(['사이트', '상품ID', '구매옵션', '별점', '작성일', '도움수', '리뷰속성', '제목', '본문'], reviewRows(d));
+  }
+  function optionRows(d) {
+    return (d.options || []).map(function (o) {
+      return [d.product ? d.product.siteLabel : '', d.product ? d.product.productId : '', o.group || '',
+        o.name || '', o.price != null ? o.price : '', o.soldout ? '품절' : (o.selected ? '선택됨' : '판매중'), o.delivery || ''];
+    });
+  }
+  function optionCsv(d) {
+    return toCsv(['사이트', '상품ID', '구분', '옵션', '가격', '상태', '배지'], optionRows(d));
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind(d) {
+    var q1 = function (s) { return root.querySelector(s); };
+    qaTabs();
+    function qaTabs() {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-tab]'), function (b) {
+        b.addEventListener('click', function () {
+          state.tab = b.getAttribute('data-tab');
+          render();
+        });
+      });
+    }
+    var btnClose = q1('#btnClose'), btnMin = q1('#btnMin'), btnRefresh = q1('#btnRefresh');
+    if (btnRefresh) btnRefresh.addEventListener('click', function () { refresh(); });
+    if (btnClose) btnClose.addEventListener('click', function () { host.style.display = 'none'; showMini(true); });
+    if (btnMin) btnMin.addEventListener('click', function () { host.style.display = 'none'; showMini(true); });
+
+    if (state.tab === 'margin') {
+      var price = d.product && d.product.price ? d.product.price : 0;
+      paintCalc(price);
+      var inCost = q1('#inCost'), inFee = q1('#inFee'), inShip = q1('#inShip'), inExtra = q1('#inExtra'), inVat = q1('#inVat');
+      function sync() {
+        state.settings.cost = toNum(inCost && inCost.value);
+        state.settings.feeRate = toNum(inFee && inFee.value);
+        state.settings.myShipping = toNum(inShip && inShip.value);
+        state.settings.extra = toNum(inExtra && inExtra.value);
+        state.settings.vatIncluded = !!(inVat && inVat.checked);
+        saveSettings();
+        paintCalc(price);
+      }
+      [inCost, inFee, inShip, inExtra].forEach(function (el) { if (el) el.addEventListener('input', sync); });
+      if (inVat) inVat.addEventListener('change', sync);
+      Array.prototype.forEach.call(root.querySelectorAll('[data-fee]'), function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-fee');
+          if (inFee) inFee.value = FEE_PRESET[k] != null ? FEE_PRESET[k] : 0;
+          sync();
+        });
+      });
+    }
+
+    if (state.tab === 'options') {
+      var oc = q1('#btnOptCsv'), ocp = q1('#btnOptCopy');
+      if (oc) oc.addEventListener('click', function () {
+        download('판매왕_옵션_' + ((d.product && d.product.productId) || 'page') + '_' + stamp() + '.csv', optionCsv(d));
+      });
+      if (ocp) ocp.addEventListener('click', function () {
+        if (copyText(optionCsv(d))) toast(ocp, '복사됨');
+      });
+    }
+
+    if (state.tab === 'reviews') {
+      var rc = q1('#btnRevCsv'), rcp = q1('#btnRevCopy');
+      if (rc) rc.addEventListener('click', function () {
+        download('판매왕_리뷰_' + ((d.product && d.product.productId) || 'page') + '_' + stamp() + '.csv', reviewCsv(d));
+      });
+      if (rcp) rcp.addEventListener('click', function () {
+        if (copyText(reviewCsv(d))) toast(rcp, '복사됨');
+      });
+    }
+  }
+
+  function toNum(v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+  function toast(btn, msg) {
+    var old = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = old; }, 1200);
+  }
+
+  /* ---------- 최소화 칩 ---------- */
+  var mini = null;
+  function showMini(on) {
+    if (on && !mini) {
+      mini = document.createElement('button');
+      mini.className = 'mini';
+      mini.textContent = '판매왕 열기';
+      mini.style.cssText = 'position:fixed;top:76px;right:16px;z-index:2147483000;background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:10px 14px;font:700 12px/1 -apple-system,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)';
+      mini.addEventListener('click', function () { host.style.display = ''; mini.remove(); mini = null; });
+      root.appendChild(mini);
+    }
+    if (!on && mini) { mini.remove(); mini = null; }
+  }
+
+  /* ---------- 토글/수집 ---------- */
+  window.__SK_PANEL_TOGGLE__ = function () {
+    if (host.style.display === 'none') { host.style.display = ''; showMini(false); }
+    else { host.style.display = 'none'; showMini(true); }
+  };
+
+  function refresh() {
+    state.data = P.collect();
+    render();
+  }
+
+  loadSettings(function () {
+    refresh();
+    // 첫 사용이고 저장된 설정이 없으면 사이트에 맞는 수수료 기본값을 넣어 준다.
+    if (!state.hasSaved && state.data && state.data.site) {
+      var preset = FEE_PRESET[state.data.site];
+      if (preset != null) { state.settings.feeRate = preset; render(); }
+    }
+  });
+
+  window.__SK_PANEL_OPEN__ = true;
+})();
+
+</script>
+<script>
+(function () {
+  var SAMPLE = JSON.parse(document.getElementById('sample').textContent);
+  // 패널이 loadSettings/refresh 를 끝낸 다음(같은 tick) 패널을 슬롯으로 옮기고 배치를 고정한다.
+  function place() {
+    var host = document.getElementById('__sellerking_host__');
+    if (!host || !host.shadowRoot) { setTimeout(place, 30); return; }
+    document.getElementById('panelSlot').appendChild(host);
+    var ov = document.createElement('style');
+    ov.textContent = '.wrap{position:relative;top:0;right:0;left:0;bottom:0;margin:0;height:660px;max-height:660px;box-shadow:0 18px 44px rgba(16,24,40,.18)}';
+    host.shadowRoot.appendChild(ov);
+    var sr = host.shadowRoot;
+    if (window.__SK_TAB__ && window.__SK_TAB__ !== 'margin') {
+      var b = sr.querySelector('[data-tab="' + window.__SK_TAB__ + '"]');
+      if (b) b.click();
+    }
+    
+    var c = sr.getElementById('inCost'); if (c) { c.value = 90000; c.dispatchEvent(new Event('input', {bubbles:true})); }
+    var s2 = sr.getElementById('inShip'); if (s2) { s2.value = 3000; s2.dispatchEvent(new Event('input', {bubbles:true})); }
+    
+    window.__SK_READY__ = true;
+  }
+  place();
+})();
+</script>
+</body></html>
