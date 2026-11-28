@@ -81,6 +81,14 @@ ul.pts li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,
 </div>
 <script id="sample" type="application/json">{"version": "0.1.0", "site": "smartstore", "isProductPage": true, "product": {"siteLabel": "스마트스토어", "productId": "12178775839", "name": "슬릭 무선 청소기 + 자동먼지비움", "price": 246000, "listPrice": 399000, "discountRate": 38.3, "shippingNote": "무료배송 (제주 +3,000원, 도서 +6,000원)", "stock": 431, "reviewCount": 5427, "rating": 4.84, "monthlyPurchase": "", "seller": "○○스토어"}, "options": [{"group": "옵션 그룹", "name": "[내일도착]", "price": null, "selected": false, "soldout": false, "delivery": ""}, {"group": "옵션 그룹", "name": "[단독 구성]", "price": null, "selected": false, "soldout": true, "delivery": ""}, {"group": "옵션 그룹", "name": "[추가옵션]", "price": null, "selected": false, "soldout": false, "delivery": ""}, {"group": "옵션", "name": "슬릭 기본 구성", "price": null, "selected": true, "soldout": false, "delivery": ""}, {"group": "추가 옵션", "name": "더스트백 6개입", "price": 29900, "selected": false, "soldout": false, "delivery": ""}, {"group": "추가 옵션", "name": "UV-C 침구브러시", "price": 34900, "selected": false, "soldout": false, "delivery": ""}], "reviews": [{"rating": 5, "date": "", "option": "", "attrs": "소음 보통이에요", "title": "", "body": "한 달 동안 매일 사용해 본 솔직한 후기입니다. 헤드 부분만 개선된다면 정말 최고의 청소기가 될 것 같아요.", "helpful": 0}, {"rating": 4, "date": "", "option": "", "attrs": "소음 커요", "title": "", "body": "무게가 가볍고 먼지통 비우는 게 간단합니다. 다만 소음은 조금 있는 편이에요.", "helpful": 0}], "summary": {"count": 12, "rated": 12, "average": 5, "dist": {"5": 12, "4": 0, "3": 0, "2": 0, "1": 0}, "topKeywords": [{"word": "청소기", "n": 18}, {"word": "가볍고", "n": 11}, {"word": "먼지", "n": 9}, {"word": "헤드", "n": 9}, {"word": "자동", "n": 9}, {"word": "배터리", "n": 7}]}, "warnings": []}</script>
 <script>
+/* 미리보기용 파서 스텁: 실제 확장에서는 src/parser.js가 현재 페이지에서 읽은 값을 같은 형태로 돌려준다. */
+window.__SELLERKING_PARSER__ = {
+  version: '0.1.0',
+  site: function () { return JSON.parse(document.getElementById('sample').textContent).site; },
+  collect: function () { return JSON.parse(document.getElementById('sample').textContent); }
+};
+</script>
+<script>
 /* ---- 실제 확장 코드 그대로 ---- */
 /*!
  * 판매왕 — 플로팅 패널 (content script)
