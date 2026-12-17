@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 소개 — 생활금융 계산기 연구소는 무엇을 어떻게 계산하나</title>
+<meta name="description" content="생활금융 계산기 연구소를 만든 이유, 계산기 9종의 숫자를 어떤 공식 자료로 확인하고 코드에 반영하는지, 결과를 어디까지 믿고 무엇을 공식 기관에서 확인해야 하는지 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="콩구리">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://lifecalc-kr.github.io/about/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M18 42V26m14 16V20m14 22V32' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활금융 계산기 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사이트 소개 — 생활금융 계산기 연구소">
+<meta property="og:description" content="급여·퇴사·배달 정산·환율·여행 예산을 한 화면에서 끝내는 무료 계산기 9종. 계산 근거와 검증 방식, 숫자를 대하는 태도를 공개합니다.">
+<meta property="og:url" content="https://lifecalc-kr.github.io/about/">
+<meta property="og:image" content="https://lifecalc-kr.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사이트 소개 — 생활금융 계산기 연구소">
+<meta name="twitter:description" content="계산기 9종의 기준과 검증 절차, 결과를 믿어도 되는 범위를 정리했습니다.">
+<meta name="twitter:image" content="https://lifecalc-kr.github.io/og-image.png">
+<link rel="stylesheet" href="../assets/pages.css?v=20261217">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "사이트 소개 — 생활금융 계산기 연구소",
+  "url": "https://lifecalc-kr.github.io/about/",
+  "inLanguage": "ko-KR",
+  "isPartOf": { "@type": "WebSite", "name": "생활금융 계산기 연구소", "url": "https://lifecalc-kr.github.io/" },
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "생활금융 계산기 연구소",
+    "alternateName": "콩구리",
+    "url": "https://lifecalc-kr.github.io/",
+    "email": "chosunracoon@gmail.com",
+    "description": "급여·퇴사·배달 수수료·환율·여행 예산을 계산하는 무료 웹 계산기 9종을 운영하는 개인 사이트.",
+    "foundingDate": "2026-11-16"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">연</span>생활금융 계산기 연구소</a>
+    <nav class="top-nav" aria-label="상단 메뉴">
+      <a href="../">계산기 9종</a>
+      <a href="../terms/">이용약관</a>
+      <a href="../privacy/">개인정보</a>
+      <a href="../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap doc">
+    <h1>사이트 소개</h1>
+    <p class="lead">생활금융 계산기 연구소는 급여·퇴사·배달 정산·환율·여행 예산처럼 돈이 걸린 계산을 회원가입 없이 5분 안에 끝내기 위해 만든 무료 웹 계산기 모음입니다. 이 페이지는 계산기가 어떤 숫자를 근거로 움직이고, 그 숫자를 어디까지 믿어야 하는지를 밝히는 곳입니다.</p>
+    <p class="meta">운영: 콩구리(개인 프로젝트) · 문의: chosunracoon@gmail.com · 마지막 갱신 2026년 12월 17일</p>
+
+    <div class="toc" aria-label="목차">
+      <a href="#why">왜 만들었나</a>
+      <a href="#how">숫자를 어떻게 확인하나</a>
+      <a href="#limits">결과를 믿어도 되는 범위</a>
+      <a href="#money">운영 비용과 광고</a>
+      <a href="#who">누가 운영하나</a>
+      <a href="#log">업데이트 기록</a>
+    </div>
+
+    <h2 id="why">왜 만들었나</h2>
+    <p>월급명세서의 공제 항목, 퇴직금과 퇴직소득세, 실업급여 소정급여일수, 배달앱 정산금, 환전 수수료 — 이 계산들은 한 번씩은 반드시 하게 되는데, 막상 하려면 조건이 너무 많습니다. 기존 계산기는 회원가입을 요구하거나, 앱 설치를 권하거나, 결과만 던져 주고 왜 그 숫자가 나왔는지는 말해 주지 않는 경우가 많았습니다.</p>
+    <p>그래서 세 가지를 기준으로 만들었습니다. 첫째, <strong>입력값을 서버로 보내지 않는다.</strong> 연봉과 모임 금액은 브라우저 안에서만 계산합니다. 둘째, <strong>왜 그 숫자가 나왔는지 화면에 남긴다.</strong> 공제 항목, 가중치, 분모로 쓴 시간을 그대로 펼쳐 보여줍니다. 셋째, <strong>기준일과 출처를 페이지 하단에 적는다.</strong> 요율이 바뀌면 어느 숫자가 바뀌었는지 확인할 수 있어야 합니다.</p>
+    <p>현재 계산기는 9종입니다. <a href="../salary/">퇴사·월급 노트</a>(퇴직금·연차수당·실업급여·퇴직 후 건강보험·실수령액), <a href="../real-wage/">시급노트</a>(통근·점심·야근까지 넣은 진짜 시급), <a href="../impulse/">임펄스노트</a>(가격을 근무 시간으로 환산), <a href="../runway/">런웨이노트</a>(퇴사 후 생존 개월수), <a href="../lupin/">루팡노트</a>(근무 중 딴짓의 값), <a href="../dutch/">더치노트</a>(술값을 분리한 모임 정산), <a href="../fx/">글로벌 환율 레이더</a>(166개 통화 환산과 수수료 비교), <a href="../travel/">트래블노트</a>(해외 여행물가 환산), <a href="../delivery/">마진노트</a>(배달앱 수수료와 순수익)입니다.</p>
+
+    <h2 id="how">숫자를 어떻게 확인하나</h2>
+    <p>계산기마다 근거 자료가 다르지만, 확인 절차는 같습니다. ① 법령·고시·공식 요금표 원문에서 값을 찾고, ② 그 값을 코드의 상수로 옮기고, ③ 페이지 하단에 기준일과 출처를 적습니다. 기억이나 블로그 요약본에 있는 숫자는 쓰지 않습니다.</p>
+
+    <h3>2026년 기준으로 반영한 값</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>각 계산기에 공통으로 들어간 2026년 기준값</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">최저임금</th><td>시급 10,320원 · 월 2,156,880원(209시간)</td><td>최저임금위원회 고시(2026년 적용)</td></tr>
+          <tr><th scope="row">2027년 최저임금</th><td>시급 10,700원</td><td>고용노동부 고시 제2026-60호</td></tr>
+          <tr><th scope="row">국민연금</th><td>9.5% (근로자 4.75%)</td><td>4대사회보험 정보연계센터</td></tr>
+          <tr><th scope="row">건강보험</th><td>7.19% (근로자 3.595%)</td><td>4대사회보험 정보연계센터</td></tr>
+          <tr><th scope="row">장기요양</th><td>건강보험료의 13.14%</td><td>4대사회보험 정보연계센터</td></tr>
+          <tr><th scope="row">고용보험</th><td>1.8% (근로자 0.9%)</td><td>4대사회보험 정보연계센터</td></tr>
+          <tr><th scope="row">식대 비과세</th><td>월 20만원</td><td>소득세법 제12조 제3호 러목</td></tr>
+          <tr><th scope="row">구직급여 1일</th><td>하한 66,048원 · 상한 68,100원</td><td>고용보험법 시행령 제68조, 고용24</td></tr>
+          <tr><th scope="row">배달앱 중개이용료</th><td>배민·쿠팡이츠 2.0~7.8%, 요기요 9.7%(최저 4.7%)</td><td>각 사 사장님 포털 공개 요율(부가세 별도)</td></tr>
+          <tr><th scope="row">환율</th><td>시장 중간환율(일 1회 갱신)</td><td>exchangerate-api.com, 보조 ECB(frankfurter.dev)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>세금은 어떻게 계산하나</h3>
+    <p>실수령액은 4대보험료를 뺀 뒤 근로소득공제 → 인적공제 → 연금보험료공제 → 기본세율 → 근로소득세액공제 → 지방소득세 10% 순서로 계산합니다. <strong>식대 비과세 20만원과 부양가족 1명을 기본값으로 두는 간이 계산</strong>이라, 상여·수당 구성이나 실제 부양가족 신고 내역에 따라 급여명세서와 월 몇만원 차이가 날 수 있습니다. 차이가 나는 이유와 줄이는 방법은 <a href="../salary/">퇴사·월급 노트</a>에 항목별로 적어 두었습니다.</p>
+    <p>퇴직금은 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산하고, 퇴직소득세는 근속연수공제·환산급여공제·연분연승을 거쳐 계산합니다. 그래서 퇴직금에 붙는 세금은 같은 금액의 근로소득세보다 훨씬 낮습니다.</p>
+
+    <h2 id="limits">결과를 믿어도 되는 범위</h2>
+    <p>계산기는 <strong>공개된 제도와 요율을 기준으로 한 추정값</strong>입니다. 정확히 같은 금액이 나오는 곳은 회사 급여 담당자, 고용센터, 국민건강보험공단, 국세청입니다. 다음 경우에는 화면의 숫자와 실제 금액이 달라질 수 있습니다.</p>
+    <ul>
+      <li>회사가 상여·수당·식대를 다르게 나누어 지급하거나 포괄임금제를 쓰는 경우</li>
+      <li>부양가족 수, 자녀 수, 연말정산 공제 내역이 기본값(부양가족 1명·자녀 없음)과 다른 경우</li>
+      <li>실업급여 수급 자격이 인정되지 않거나(자발적 퇴사 등) 이직일 전 18개월 가입기간이 180일 미만인 경우</li>
+      <li>배달앱 매출 구간·지역·계약 조건이 계산기의 기본값과 다른 경우</li>
+      <li>환율·물가가 기준 시각 이후 움직인 경우</li>
+    </ul>
+    <div class="callout">
+      <p><strong>최종 확인은 공식 창구에서 하세요.</strong> 퇴직금·실업급여는 고용노동부 1350과 고용24, 건강보험료는 국민건강보험공단 1577-1000, 세금은 국세청 126, 환전은 거래 은행·카드사 고시 환율이 기준입니다. 이 사이트의 계산 결과는 법률·세무·금융 자문이 아닙니다.</p>
+    </div>
+
+    <h2 id="money">운영 비용과 광고</h2>
+    <p>서버 비용이 거의 들지 않는 정적 사이트라(GitHub Pages 무료 호스팅), 운영 비용은 거의 없습니다. 사이트 수익은 <strong>Google AdSense 광고</strong> 하나이며, 계산기 결과나 순위에 영향을 주는 광고·협찬은 받지 않습니다. 광고는 Google 및 그 파트너가 쿠키를 사용해 게재할 수 있고, 쿠키 사용과 거부 방법은 <a href="../privacy/">개인정보처리방침</a>에 적어 두었습니다.</p>
+    <p>계산기 페이지에는 제휴 링크나 상품 추천 링크를 넣지 않았습니다. 특정 상품을 팔기 위해 계산 결과를 조정하는 일은 없습니다.</p>
+
+    <h2 id="who">누가 운영하나</h2>
+    <p>개인이 직접 만들고 운영하는 프로젝트입니다. 계산기의 코드는 HTML·CSS·JavaScript로만 되어 있고, 계산 로직은 브라우저에서 실행됩니다. 사이트는 GitHub 조직 <code>lifecalc-kr</code>의 저장소에서 GitHub Pages로 배포됩니다.</p>
+    <p>계산이 틀렸거나 요율이 바뀐 것을 발견하면 <a href="../contact/">문의 페이지</a>나 메일(chosunracoon@gmail.com)로 알려 주세요. 페이지 주소와 입력값, 기대한 값, 기준일을 함께 적어 주시면 확인이 빠릅니다. 확인되는 대로 코드를 고치고, 고친 날짜를 아래 기록에 남깁니다.</p>
+
+    <h2 id="log">업데이트 기록</h2>
+    <ul>
+      <li><strong>2026-12-17</strong> — 계산기 9종에 숫자 예시·주의사항을 보강하고, 사이트 소개·개인정보처리방침·이용약관·문의 페이지를 추가했습니다. 모든 페이지 하단에서 이 페이지로 이동할 수 있습니다.</li>
+      <li><strong>2026-11-27</strong> — 광고 게시자 ID를 새 계정으로 옮기고 ads.txt를 갱신했습니다.</li>
+      <li><strong>2026-11-16</strong> — 계산기 9종을 lifecalc-kr.github.io로 옮겨 공개했습니다. 이전 주소는 새 주소로 연결됩니다.</li>
+    </ul>
+    <p>요율은 보통 1월 1일(보험료율·최저임금)과 7월 1일(국민연금 기준소득월액)에 바뀝니다. 배달앱 요율과 물가는 공지가 나올 때 수시로 확인합니다.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="사이트 메뉴">
+      <a href="../">계산기 9종</a>
+      <a href="../about/">사이트 소개</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="../terms/">이용약관·면책</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <div class="fine">© 2026 콩구리 — 생활금융 계산기 연구소. 계산 결과는 참고용이며 법적·금융적 판단의 근거로 사용할 수 없습니다.<br>문의: chosunracoon@gmail.com</div>
+  </div>
+</footer>
+
+</body>
+</html>

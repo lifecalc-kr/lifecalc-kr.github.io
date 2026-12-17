@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — 생활금융 계산기 연구소</title>
+<meta name="description" content="생활금융 계산기 연구소의 개인정보처리방침. 회원가입 없이 입력값을 서버로 보내지 않는 구조, 브라우저에만 저장되는 값, Google AdSense 광고 쿠키의 사용과 거부 방법을 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="콩구리">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://lifecalc-kr.github.io/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M18 42V26m14 16V20m14 22V32' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활금융 계산기 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개인정보처리방침 — 생활금융 계산기 연구소">
+<meta property="og:description" content="입력값은 브라우저에서만 계산됩니다. 광고 쿠키의 사용과 거부 방법을 안내합니다.">
+<meta property="og:url" content="https://lifecalc-kr.github.io/privacy/">
+<meta property="og:image" content="https://lifecalc-kr.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/pages.css?v=20261217">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">연</span>생활금융 계산기 연구소</a>
+    <nav class="top-nav" aria-label="상단 메뉴">
+      <a href="../">계산기 9종</a>
+      <a href="../about/">소개</a>
+      <a href="../terms/">이용약관</a>
+      <a href="../contact/">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap doc">
+    <h1>개인정보처리방침</h1>
+    <p class="lead">생활금융 계산기 연구소(이하 “사이트”)는 이용자의 개인정보를 수집하지 않는 것을 원칙으로 운영됩니다. 이 방침은 사이트가 무엇을 저장하고 무엇을 저장하지 않는지, 광고가 어떤 쿠키를 쓰는지를 설명합니다.</p>
+    <p class="meta">시행일 2026년 12월 17일 · 버전 1.0 · 개인정보 보호책임자: 콩구리 (chosunracoon@gmail.com)</p>
+
+    <div class="toc" aria-label="목차">
+      <a href="#collect">1. 수집하는 정보</a>
+      <a href="#local">2. 브라우저에 저장되는 값</a>
+      <a href="#external">3. 외부 서비스 요청</a>
+      <a href="#ads">4. 광고와 쿠키</a>
+      <a href="#rights">5. 이용자의 권리</a>
+      <a href="#keep">6. 보관과 파기</a>
+      <a href="#child">7. 아동의 개인정보</a>
+      <a href="#officer">8. 보호책임자·문의</a>
+      <a href="#change">9. 방침의 변경</a>
+    </div>
+
+    <h2 id="collect">1. 수집하는 정보</h2>
+    <p>사이트는 <strong>회원가입·로그인·본인인증 절차가 없고, 이름·전화번호·주민등록번호·계좌번호 같은 개인정보를 입력받지 않습니다.</strong> 서버에 저장되는 이용자 데이터도 없습니다.</p>
+    <p>계산기에 입력하는 값(월급, 근무일, 모임 이름과 금액, 예산, 통화 등)은 이용자의 브라우저 안에서만 계산에 사용되며, 사이트 운영자나 제3자에게 전송되지 않습니다. 페이지를 새로고침하면 사라지는 값과, 편의를 위해 브라우저에만 남는 값이 있습니다(아래 2항).</p>
+
+    <h2 id="local">2. 브라우저에 저장되는 값(localStorage)</h2>
+    <p>같은 조건으로 다시 계산할 때 값을 다시 입력하지 않도록, 일부 계산기는 아래 값을 이용자 기기의 브라우저 저장소(localStorage)에 <code>lifecalc.</code> 접두사로 저장합니다. 이 값은 기기 밖으로 나가지 않으며 운영자는 볼 수 없습니다.</p>
+    <ul>
+      <li>진짜 시급 계산기의 마지막 입력값(월급·근무일·통근시간 등)</li>
+      <li>환율 계산기의 통화 보드 선택(자주 쓰는 통화 목록)</li>
+      <li>여행물가 계산기의 예산·기간·장바구니 항목</li>
+      <li>배달 수수료 계산기의 지역·매출 구간 설정</li>
+    </ul>
+    <p>이 값은 브라우저 설정에서 사이트 데이터를 삭제하면 즉시 지워집니다. 시크릿(비공개) 모드에서는 저장되지 않거나 창을 닫을 때 사라집니다.</p>
+
+    <h2 id="external">3. 외부 서비스 요청</h2>
+    <p>환율 계산기와 여행물가 계산기는 최신 환율을 받아오기 위해 외부 환율 API에 요청을 보냅니다. 이때 전송되는 정보는 <strong>통화 코드(예: USD, JPY)뿐</strong>이며, 이용자의 입력 금액이나 개인정보는 포함되지 않습니다. 다만 모든 인터넷 요청과 마찬가지로 접속 IP와 브라우저 정보가 해당 서비스에 전달될 수 있습니다.</p>
+    <ul>
+      <li>환율: exchangerate-api.com(open.er-api.com), 보조로 ECB 기준 환율(frankfurter.dev)</li>
+      <li>호스팅: GitHub Pages (GitHub의 개인정보 처리방침이 적용됩니다)</li>
+    </ul>
+    <p>사이트는 자체 접속 통계 도구(Google Analytics 등)를 설치하지 않았습니다. 방문자 수·체류 시간을 수집하는 스크립트가 없습니다.</p>
+
+    <h2 id="ads">4. 광고와 쿠키</h2>
+    <p>사이트는 운영 비용을 충당하기 위해 <strong>Google AdSense</strong> 광고를 게재합니다. 광고가 게재되는 경우 다음 내용이 적용됩니다.</p>
+    <ul>
+      <li>Google을 포함한 제3자 판매자는 이용자가 이 사이트 또는 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용합니다.</li>
+      <li>Google은 광고 쿠키를 사용해 이용자가 이 사이트 및/또는 인터넷의 다른 사이트를 방문한 기록에 기반한 광고를 게재할 수 있습니다.</li>
+      <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener nofollow">Google 광고 설정</a>에서 맞춤 광고를 사용하지 않도록 설정할 수 있습니다. Google이 광고에 쿠키를 사용하는 방식은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener nofollow">Google의 광고 기술 안내</a>에서 확인할 수 있습니다.</li>
+      <li>제3자 판매자의 맞춤 광고 쿠키는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener nofollow">aboutads.info</a>에서 일괄 거부할 수 있습니다. 유럽 경제 지역(EEA)·영국·스위스처럼 동의가 필요한 지역에서는 Google이 요구하는 동의 절차를 거친 뒤 광고가 게재됩니다.</li>
+      <li>브라우저 설정에서 쿠키를 차단하거나 삭제해도 계산기 기능은 모두 정상 동작합니다. 광고만 맞춤형이 아닌 일반 광고로 바뀝니다.</li>
+    </ul>
+    <p>사이트는 광고주에게 이용자의 계산 결과나 입력값을 제공하지 않습니다. 계산기 화면에 입력한 금액이 광고 타깃으로 쓰이는 구조는 없습니다.</p>
+
+    <h2 id="rights">5. 이용자의 권리</h2>
+    <p>사이트가 보관하는 개인정보가 없으므로 열람·정정·삭제를 요청할 대상 데이터도 없습니다. 다만 광고 쿠키와 관련해서는 다음 방법으로 직접 통제할 수 있습니다.</p>
+    <ul>
+      <li>브라우저에서 쿠키 차단·삭제, 사이트 데이터 삭제</li>
+      <li>Google 광고 설정에서 맞춤 광고 끄기</li>
+      <li>aboutads.info에서 제3자 맞춤 광고 쿠키 거부</li>
+      <li>모바일 기기의 광고 ID 재설정 또는 맞춤 광고 제한</li>
+    </ul>
+    <p>개인정보와 관련해 문의할 일이 있으면 chosunracoon@gmail.com으로 보내 주세요. 확인 후 10일 이내에 답변합니다.</p>
+
+    <h2 id="keep">6. 보관과 파기</h2>
+    <p>사이트는 서버에 개인정보를 보관하지 않으므로 보관 기간과 파기 절차가 발생하지 않습니다. 브라우저에 저장된 값은 이용자가 직접 삭제하거나 브라우저가 정리할 때 파기됩니다. 광고 쿠키의 보관 기간은 Google의 정책을 따릅니다.</p>
+
+    <h2 id="child">7. 아동의 개인정보</h2>
+    <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 보호자가 아동의 정보가 수집되었다고 판단하면 위 메일로 알려 주세요.</p>
+
+    <h2 id="officer">8. 개인정보 보호책임자·문의</h2>
+    <div class="box">
+      <p><strong>개인정보 보호책임자</strong>: 콩구리 (개인 운영)</p>
+      <p><strong>문의</strong>: <a href="mailto:chosunracoon@gmail.com">chosunracoon@gmail.com</a></p>
+      <p><strong>처리 기간</strong>: 접수 후 영업일 기준 3일 이내 확인, 10일 이내 답변</p>
+    </div>
+    <p>개인정보 침해에 대한 신고·상담이 필요하면 개인정보침해신고센터(국번없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, kopico.go.kr)에 문의할 수 있습니다.</p>
+
+    <h2 id="change">9. 방침의 변경</h2>
+    <p>광고 방식이나 외부 서비스가 바뀌면 이 방침을 먼저 고치고 시행일을 갱신합니다. 중요한 변경이 있을 때는 사이트 첫 화면에 7일 이상 안내합니다. 이전 버전이 필요한 경우 메일로 요청하면 제공합니다.</p>
+    <p class="meta">공고일 2026년 12월 17일 · 시행일 2026년 12월 17일</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="사이트 메뉴">
+      <a href="../">계산기 9종</a>
+      <a href="../about/">사이트 소개</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="../terms/">이용약관·면책</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <div class="fine">© 2026 콩구리 — 생활금융 계산기 연구소. 계산 결과는 참고용이며 법적·금융적 판단의 근거로 사용할 수 없습니다.<br>문의: chosunracoon@gmail.com</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -46,9 +46,8 @@
   .pay-list .am.lo { color: var(--green); }
 </style>
 
-<!-- Google AdSense (pub-1406240174979391) — 승인 후 주석 해제
+<!-- Google AdSense (pub-1406240174979391) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1406240174979391" crossorigin="anonymous"></script>
--->
 
 <script type="application/ld+json">
 {
@@ -137,7 +136,6 @@
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1406240174979391" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   -->
-  <div class="ad-slot" data-ad="top" aria-hidden="true">광고 영역 · AD SLOT 1</div>
 
   <section class="card calc" aria-labelledby="calcTitle">
     <div class="calc-head">
@@ -266,7 +264,6 @@
   </section>
 
   <!-- [AD SLOT 2] 중간 -->
-  <div class="ad-slot" data-ad="mid" aria-hidden="true">광고 영역 · AD SLOT 2</div>
 
   <section class="sec" aria-labelledby="guideTitle">
     <div class="card guide">
@@ -307,6 +304,47 @@
         <li><strong>더치페이를 거부하는 사람이 있다면</strong> — 이 계산기를 보여주세요. 숫자는 감정이 없습니다.</li>
       </ul>
       <p class="note">이 계산기는 참석 형태를 가중치로 근사합니다. 실제 주문 내역, 개인별 추가 주문, 서비스 제공 여부까지 반영하지는 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="exampleTitle">
+    <div class="sec-head">
+      <div>
+        <h2 id="exampleTitle">숫자로 보는 예시 — 18만원, 4명, 주류 35%</h2>
+        <p>총 180,000원, 주류 비중 35%(63,000원), 1,000원 단위 반올림 기준입니다. 김대리·이사원은 전체 참석, 박주임은 늦게 도착(무알콜), 정대리는 2차만 참석했습니다.</p>
+      </div>
+    </div>
+    <div class="card" style="padding:8px 4px 4px">
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <caption>참석 형태와 음주 여부를 반영한 정산 내역</caption>
+          <thead>
+            <tr><th scope="col">참석자</th><th scope="col">참석 형태</th><th scope="col">술</th><th scope="col">음식 분담</th><th scope="col">주류 분담</th><th scope="col">낼 금액</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">김대리</th><td>전체 (1.0)</td><td>O</td><td>36,562원</td><td>26,250원</td><td><b>63,000원</b></td></tr>
+            <tr><th scope="row">이사원</th><td>전체 (1.0)</td><td>O</td><td>36,562원</td><td>26,250원</td><td><b>63,000원</b></td></tr>
+            <tr><th scope="row">박주임</th><td>늦게 도착 (0.8)</td><td>—</td><td>29,250원</td><td>0원</td><td><b>29,000원</b></td></tr>
+            <tr><th scope="row">정대리</th><td>2차만 참석 (0.4)</td><td>O</td><td>14,625원</td><td>10,500원</td><td><b>25,000원</b></td></tr>
+            <tr><th scope="row">합계</th><td colspan="3"></td><td></td><td><b>180,000원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="padding:0 12px 8px">단순 N빵이면 45,000원입니다. 박주임은 16,000원 적게, 김대리·이사원은 18,000원 더 냅니다. 합계는 정확히 180,000원으로 맞습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="card guide">
+      <h3 style="margin-top:0">정산할 때 자주 막히는 경우</h3>
+      <ul>
+        <li><strong>영수증에 주류가 따로 없을 때</strong> — 메뉴를 보고 짐작해 비중을 넣으면 됩니다. 회식은 보통 30~45%, 술을 많이 마신 자리는 50% 이상입니다. 정확하지 않아도 결과는 납득 가능한 범위에 들어옵니다.</li>
+        <li><strong>술을 아무도 안 마셨을 때</strong> — 주류 비중을 0%로 두면 단순 N빵이 됩니다. 술 마신 사람 수가 0명이면 계산기가 자동으로 전체를 음식값으로 돌립니다.</li>
+        <li><strong>한 명이 대표로 결제했을 때</strong> — 총액은 그대로 넣고, 계산된 금액을 각자 그 사람에게 보내면 됩니다. 카드 포인트·할인은 고려하지 않습니다.</li>
+        <li><strong>법인카드로 결제했을 때</strong> — 이 계산기는 개인 정산용입니다. 회계 처리·증빙과는 무관합니다.</li>
+        <li><strong>반올림이 안 맞을 때</strong> — 1,000원 단위로 반올림하면 합계가 몇백원 어긋나므로, 차액은 가장 많이 내는 사람에게 모아 합계를 맞춥니다. 정확한 금액이 필요하면 1원 단위를 고르세요.</li>
+      </ul>
+      <p class="note">이름과 금액은 브라우저 밖으로 나가지 않습니다. 다만 새로고침하면 입력이 사라지므로, 정산 내역은 복사해 두세요.</p>
     </div>
   </section>
 
@@ -352,11 +390,16 @@
   </section>
 
   <!-- [AD SLOT 3] 하단 -->
-  <div class="ad-slot" data-ad="bottom" aria-hidden="true">광고 영역 · AD SLOT 3</div>
 </main>
 
 <footer class="site-foot">
   <div class="wrap rows">
+    <nav aria-label="사이트 안내">
+      <a href="../about/">사이트 소개</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="../terms/">이용약관·면책</a>
+      <a href="../contact/">문의</a>
+    </nav>
     <nav aria-label="사이트 메뉴">
       <a href="../">전체 계산기</a>
       <a href="../salary/">퇴사·월급</a>

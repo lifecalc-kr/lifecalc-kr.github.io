@@ -107,9 +107,30 @@ footer.site{ border-top:1px solid var(--line); padding:22px 0 38px; color:var(--
 footer.site nav{ display:flex; flex-wrap:wrap; gap:10px 14px; margin-bottom:10px; }
 footer.site a{ color:var(--teal); text-decoration:none; font-weight:600; }
 footer.site a:hover{ text-decoration:underline; }
+footer.site .fine{ margin-top:10px; line-height:1.7; }
+header.top .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.top-nav{ display:flex; gap:14px; font-size:13px; }
+.top-nav a{ color:var(--muted); text-decoration:none; font-weight:600; }
+.top-nav a:hover{ color:var(--teal); }
+section.info h3{ margin:0 0 8px; font-size:15.5px; }
+section.info .box p{ margin:0 0 8px; }
+section.info .box p:last-child{ margin-bottom:0; }
+.rate-table{ width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.rate-table caption{ caption-side:top; text-align:left; color:var(--muted); font-size:13px; padding:0 0 8px; }
+.rate-table th,.rate-table td{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.rate-table thead th{ background:var(--teal-soft); font-size:13px; }
+.rate-table tbody th{ font-weight:650; white-space:nowrap; }
+.rate-table tr:last-child th,.rate-table tr:last-child td{ border-bottom:none; }
+.table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 10px; }
+.updates{ margin:0; padding-left:20px; color:var(--muted); font-size:14.5px; }
+.updates li{ margin:6px 0; }
+.updates b{ color:var(--ink); }
 </style>
 
 <link rel="stylesheet" href="assets/share.css?v=20261116share">
+
+<!-- Google AdSense (pub-1406240174979391) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1406240174979391" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
 {
@@ -136,6 +157,41 @@ footer.site a:hover{ text-decoration:underline; }
         { "@type": "ListItem", "position": 8, "name": "눈치 없는 더치페이 정산기 — 더치노트", "url": "https://lifecalc-kr.github.io/dutch/" },
         { "@type": "ListItem", "position": 9, "name": "해외 여행물가 환산기 — 트래블노트", "url": "https://lifecalc-kr.github.io/travel/" }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정말 무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 아홉 개 계산기 모두 무료이고 회원가입이 없습니다. 사이트 운영 비용은 Google AdSense 광고로 충당합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과를 그대로 믿어도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "법령과 요율을 기준으로 계산하지만, 실제 지급액은 회사 규정·근로계약·개인 조건에 따라 달라질 수 있습니다. 참고용으로 쓰시고, 최종 확인은 고용노동부(1350)·국민건강보험공단(1577-1000)·국세청(126) 같은 담당 기관에 문의하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "모바일에서도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 아홉 개 계산기 모두 휴대폰 화면에 맞춘 반응형 페이지이고 다크 모드도 지원합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "환율은 언제 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "exchangerate-api.com의 시장 중간환율을 하루 한 번 받아오고, 화면 상단에 출처와 기준 시각(KST)을 표시합니다. 은행·카드사의 실제 매매기준율과는 다를 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 오류를 발견하면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "문의 페이지나 chosunracoon@gmail.com으로 페이지 주소, 입력값, 화면에 나온 값과 기대값, 근거 자료를 함께 보내 주세요. 확인되는 대로 코드를 고치고 사이트 소개의 업데이트 기록에 남깁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "광고가 계산 결과에 영향을 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 광고는 Google AdSense가 페이지와 별도로 게재하며 계산 로직과 결과에는 관여하지 않습니다. 특정 상품이나 금융사를 추천하기 위해 숫자를 조정하지 않습니다." }
+        }
+      ]
     }
   ]
 }
@@ -146,6 +202,10 @@ footer.site a:hover{ text-decoration:underline; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">연</span>생활금융 계산기 연구소</a>
+    <nav class="top-nav" aria-label="사이트 안내">
+      <a href="about/">사이트 소개</a>
+      <a href="contact/">문의</a>
+    </nav>
   </div>
 </header>
 
@@ -311,7 +371,93 @@ footer.site a:hover{ text-decoration:underline; }
       </div>
     </section>
 
-    <section class="info">
+    <section class="info" id="categories">
+      <h2>카테고리별로 이렇게 쓰세요</h2>
+      <p>계산기는 크게 네 갈래입니다. 지금 상황에 맞는 곳부터 열면 됩니다. 각 페이지에는 계산 기준, 숫자 예시, 자주 놓치는 조건이 함께 정리되어 있습니다.</p>
+      <div class="grid2">
+        <div class="box">
+          <h3>① 월급·퇴사 — 그만둘지 남을지 계산할 때</h3>
+          <p><a href="salary/">퇴사·월급 노트</a>에서 지금 받는 실수령액을 먼저 확인하세요. 식대 20만원·부양가족 1명을 기본으로 잡으면 세전 400만원은 실수령 3,426,720원, 세전 600만원은 4,950,950원입니다. 같은 화면에서 퇴직금, 남은 연차수당, 실업급여 소정급여일수, 퇴직 후 건강보험(임의계속가입 vs 지역가입자)까지 이어서 계산됩니다.</p>
+          <p>이직을 고민한다면 <a href="real-wage/">시급노트</a>로 통근 시간까지 넣은 진짜 시급을 보세요. 세전 400만원에 통근 왕복 2시간이면 진짜 시급은 14,338원, 재택이면 17,525원입니다. 연봉 차이보다 통근 시간이 더 큰 차이를 만드는 경우가 적지 않습니다.</p>
+          <p>퇴사를 결정하기 전에는 <a href="runway/">런웨이노트</a>로 버틸 개월 수를 확인하세요. 저축 1,000만원과 실업급여 1,226만원(180일 기준), 월 고정비 140만원이면 15.9개월입니다.</p>
+        </div>
+        <div class="box">
+          <h3>② 소비·생활 — 카드값이 무서울 때</h3>
+          <p><a href="impulse/">임펄스노트</a>는 가격을 근무 시간으로 바꿔 보여줍니다. 진짜 시급 13,318원 기준으로 59,000원 이어폰은 4시간 26분, 155만원 휴대폰은 116시간(출근 14.5일)입니다. 24시간 규칙(장바구니에 넣고 하루 뒤에도 사고 싶은지 보기)과 함께 쓰면 효과가 큽니다.</p>
+          <p><a href="dutch/">더치노트</a>는 술값을 술 마신 사람끼리 떼어 냅니다. 18만원, 4명, 주류 비중 35%라면 단순 N빵은 45,000원이지만, 술을 안 마신 사람은 29,000원, 늦게 온 사람은 29,000원, 2차만 온 사람은 25,000원이 됩니다. 계산 내역을 그대로 단톡방에 붙여넣을 수 있습니다.</p>
+          <p><a href="lupin/">루팡노트</a>는 근무 중 딴짓한 시간을 회사가 지급한 시간으로 환산해 보는 재미용 계산기입니다. 급여·근태와는 무관합니다.</p>
+        </div>
+        <div class="box">
+          <h3>③ 환율·여행 — 해외 결제와 환전</h3>
+          <p><a href="fx/">글로벌 환율 레이더</a>는 166개 통화를 시장 중간환율로 환산하고, 스프레드(수수료)를 따로 보여줍니다. 100만원을 1달러 1,400원 기준으로 바꾼다면 은행 창구 1.75%는 702.00달러, 트래블카드 0.5%는 710.73달러입니다. 수수료 1.25%p 차이가 8.73달러(약 1만 2천원)를 만듭니다.</p>
+          <p><a href="travel/">트래블노트</a>는 항공·숙박을 뺀 현지 체류비를 기준으로 "이 예산이면 쌀국수 몇 그릇, 마사지 몇 번"인지 계산합니다. 하루 예산과 장바구니를 맞춰 보면 여행 중 초과 지출을 줄일 수 있습니다.</p>
+        </div>
+        <div class="box">
+          <h3>④ 배달·자영업 — 정산금이 왜 이렇게 적을 때</h3>
+          <p><a href="delivery/">마진노트</a>는 중개이용료만 보지 않습니다. 2만원 주문에서 배민 서울 상위 35% 구간은 중개이용료 7.8%(1,560원), 사장님 부담 배달비 3,400원, 결제수수료 3%(600원)가 각각 부가세 별도로 붙습니다. 배달비가 중개이용료보다 두 배 이상 큰 구조라, 객단가가 낮을수록 수수료율을 낮춰도 남는 돈이 늘지 않습니다.</p>
+          <p>할인을 사장님이 부담할 때 수수료 기준금액이 플랫폼마다 달라지는 문제도 계산할 수 있습니다. 자세한 요율표와 출처는 페이지 하단에 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info" id="basis">
+      <h2>2026년 기준값과 갱신 원칙</h2>
+      <p>모든 계산기는 아래 값을 코드에 넣고 돌아갑니다. 요율은 법령·고시·공식 요금표 원문에서 확인하고, 바뀌면 코드와 페이지의 기준일을 함께 고칩니다. 마지막 확인일은 2026년 12월 17일입니다.</p>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <caption>계산기에 적용된 2026년 기준값과 출처</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">확인한 자료</th><th scope="col">쓰이는 곳</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">최저임금</th><td>시급 10,320원 · 월 2,156,880원(209시간)</td><td>최저임금위원회 고시</td><td>시급노트, 임펄스노트, 루팡노트</td></tr>
+            <tr><th scope="row">2027년 최저임금</th><td>시급 10,700원</td><td>고용노동부 고시 제2026-60호</td><td>시급노트</td></tr>
+            <tr><th scope="row">국민연금</th><td>9.5% (근로자 4.75%)</td><td>4대사회보험 정보연계센터</td><td>실수령액 계산 전체</td></tr>
+            <tr><th scope="row">건강보험·장기요양</th><td>7.19%(근로자 3.595%) · 건보료의 13.14%</td><td>4대사회보험 정보연계센터</td><td>실수령액, 퇴직 후 건강보험</td></tr>
+            <tr><th scope="row">고용보험</th><td>1.8% (근로자 0.9%)</td><td>4대사회보험 정보연계센터</td><td>실수령액</td></tr>
+            <tr><th scope="row">식대 비과세</th><td>월 20만원</td><td>소득세법 제12조 제3호 러목</td><td>실수령액, 루팡노트</td></tr>
+            <tr><th scope="row">구직급여 1일</th><td>하한 66,048원 · 상한 68,100원</td><td>고용보험법 시행령 제68조, 고용24</td><td>런웨이노트, 퇴사·월급 노트</td></tr>
+            <tr><th scope="row">배달앱 중개이용료</th><td>배민·쿠팡이츠 2.0~7.8%, 요기요 9.7%(최저 4.7%)</td><td>각 사 사장님 포털 공개 요율</td><td>마진노트</td></tr>
+            <tr><th scope="row">환율</th><td>시장 중간환율, 일 1회 갱신</td><td>exchangerate-api.com · ECB</td><td>환율 레이더, 트래블노트</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>보험료율·최저임금은 1월 1일, 국민연금 기준소득월액은 7월 1일에 바뀌는 경우가 많습니다. 배달앱 요율과 여행 물가는 공지가 나올 때 수시로 확인합니다. 요율이 바뀐 것을 먼저 발견하셨다면 <a href="contact/">문의</a>로 알려 주세요.</p>
+    </section>
+
+    <section class="info" id="principles">
+      <h2>운영 원칙</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>입력값은 기기 안에서만</h3>
+          <p>계산은 전부 브라우저 자바스크립트로 합니다. 연봉, 모임 금액, 여행 예산은 서버로 보내지 않습니다. 편의를 위해 기억해 두는 값도 브라우저 저장소에만 남고, 사이트 데이터를 지우면 사라집니다.</p>
+        </div>
+        <div class="box">
+          <h3>계산 과정을 숨기지 않습니다</h3>
+          <p>공제 항목, 분모로 쓴 시간, 참석 가중치, 배달비 구간을 화면에 펼쳐 보여줍니다. 결과만 던져 주는 계산기는 틀렸을 때 확인할 방법이 없기 때문입니다.</p>
+        </div>
+        <div class="box">
+          <h3>기준일과 출처를 적습니다</h3>
+          <p>모든 계산기 하단에 기준일과 근거 자료를 적습니다. 숫자가 언제 기준인지 모르면 그 숫자는 쓸 수 없다고 생각합니다.</p>
+        </div>
+        <div class="box">
+          <h3>광고는 하나, 결과는 그대로</h3>
+          <p>수익은 Google AdSense 광고 하나입니다. 계산 결과나 순위에 영향을 주는 광고·협찬은 받지 않고, 계산기 페이지에 상품 제휴 링크를 넣지 않습니다. 광고 쿠키와 거부 방법은 <a href="privacy/">개인정보처리방침</a>에 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info" id="updates">
+      <h2>업데이트 기록</h2>
+      <ol class="updates">
+        <li><b>2026-12-17</b> — 계산기 9종에 숫자 예시·주의사항을 보강하고, 사이트 소개·개인정보처리방침·이용약관·문의 페이지를 추가했습니다.</li>
+        <li><b>2026-11-27</b> — 광고 게시자 ID를 새 계정으로 이전하고 ads.txt를 갱신했습니다.</li>
+        <li><b>2026-11-16</b> — 계산기 9종을 lifecalc-kr.github.io로 옮겨 공개했습니다.</li>
+      </ol>
+      <p>자세한 기준과 검증 절차는 <a href="about/">사이트 소개</a>에 정리해 두었습니다.</p>
+    </section>
+
+    <section class="info" id="faq">
       <h2>자주 묻는 질문</h2>
       <div class="grid2">
         <div class="box">
@@ -329,6 +475,14 @@ footer.site a:hover{ text-decoration:underline; }
         <div class="box">
           <h3>환율은 언제 기준인가요?</h3>
           <p>글로벌 환율 레이더 상단에 표시된 출처와 기준 시각을 확인해 주세요. 시장 중간환율이며 은행·카드사의 실제 매매기준율과는 다를 수 있습니다.</p>
+        </div>
+        <div class="box">
+          <h3>계산 오류를 발견하면 어떻게 하나요?</h3>
+          <p><a href="contact/">문의</a>나 메일(chosunracoon@gmail.com)로 페이지 주소, 입력값, 화면에 나온 값과 기대값, 근거 자료를 함께 보내 주세요. 확인되는 대로 코드를 고치고 업데이트 기록에 남깁니다.</p>
+        </div>
+        <div class="box">
+          <h3>광고가 계산 결과에 영향을 주나요?</h3>
+          <p>아니요. 광고는 Google AdSense가 페이지와 별도로 게재하며, 계산 로직과 결과에는 관여하지 않습니다. 특정 상품이나 금융사를 추천하기 위해 숫자를 조정하지 않습니다.</p>
         </div>
       </div>
     </section>
@@ -363,7 +517,14 @@ footer.site a:hover{ text-decoration:underline; }
       <a href="dutch/">더치페이 정산</a>
       <a href="travel/">해외 여행물가</a>
     </nav>
+    <nav aria-label="사이트 안내">
+      <a href="about/">사이트 소개</a>
+      <a href="privacy/">개인정보처리방침</a>
+      <a href="terms/">이용약관·면책</a>
+      <a href="contact/">문의</a>
+    </nav>
     <div>© 2026 콩구리 — 계산 결과는 참고용이며 법적·금융적 판단의 근거로 사용할 수 없습니다.</div>
+    <div class="fine">문의: chosunracoon@gmail.com · 입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</div>
   </div>
 </footer>
 
